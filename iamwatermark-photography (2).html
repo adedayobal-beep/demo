@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAMWATERMARK PHOTOGRAPHY | Wedding, Portrait & Event Photographers in Lagos, Nigeria</title>
+<meta name="description" content="IAMWATERMARK PHOTOGRAPHY is a premium photography and videography studio based in Ogudu, Lagos, Nigeria — specializing in weddings, portraits, corporate events, and aerial coverage across Nigeria.">
+<meta name="keywords" content="photographer Lagos, wedding photographer Nigeria, Ogudu photography studio, event videographer Lagos, corporate photography Nigeria, drone videography Lagos">
+<meta name="author" content="IAMWATERMARK PHOTOGRAPHY">
+<meta property="og:title" content="IAMWATERMARK PHOTOGRAPHY — Lagos, Nigeria">
+<meta property="og:description" content="Premium photography & videography for weddings, portraits, and corporate events across Lagos and Nigeria.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.pexels.com/photos/33737505/pexels-photo-33737505.jpeg?auto=compress&cs=tinysrgb&w=1200&q=80">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%230b0b0c%22 stroke=%22%23c8a45c%22 stroke-width=%224%22/><circle cx=%2250%22 cy=%2250%22 r=%2216%22 fill=%22%23c8a45c%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0b0b0c;
+  --bg-alt:#131211;
+  --surface:#18160f;
+  --surface-2:#1d1a13;
+  --text:#f3efe6;
+  --text-dim:#a9a093;
+  --text-faint:#6f695d;
+  --gold:#c8a45c;
+  --gold-bright:#e6c789;
+  --gold-dim:rgba(200,164,92,0.28);
+  --line:rgba(200,164,92,0.18);
+  --font-display:'Cormorant Garamond', serif;
+  --font-body:'Jost', sans-serif;
+  --ease:cubic-bezier(.65,.05,.15,1);
+  --maxw:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+.eyebrow{
+  font-family:var(--font-body);
+  text-transform:uppercase;
+  letter-spacing:0.32em;
+  font-size:12px;
+  color:var(--gold);
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);display:inline-block;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;letter-spacing:0.01em;}
+.section-head{max-width:640px;margin-bottom:64px;}
+.section-head h2{font-size:clamp(34px,4.5vw,56px);line-height:1.08;font-weight:500;}
+.section-head p{color:var(--text-dim);margin-top:18px;font-size:16px;max-width:520px;}
+.section{padding:120px 0;position:relative;}
+@media(max-width:768px){.section{padding:80px 0;} .container{padding:0 20px;}}
+.gold-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--gold);color:#0b0b0c;
+  font-family:var(--font-body);font-weight:500;
+  text-transform:uppercase;letter-spacing:0.14em;font-size:13px;
+  padding:17px 34px;border:1px solid var(--gold);
+  transition:all 0.4s var(--ease);
+  position:relative;overflow:hidden;
+}
+.gold-btn:hover{background:transparent;color:var(--gold-bright);}
+.ghost-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:transparent;color:var(--text);
+  border:1px solid rgba(255,255,255,0.25);
+  font-family:var(--font-body);font-weight:400;
+  text-transform:uppercase;letter-spacing:0.14em;font-size:13px;
+  padding:16px 32px;transition:all .35s var(--ease);
+}
+.ghost-btn:hover{border-color:var(--gold);color:var(--gold-bright);}
+
+/* ============ PRELOADER — CAMERA SHUTTER ============ */
+#preloader{
+  position:fixed;inset:0;background:#000;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+#preloader.hide{opacity:0;visibility:hidden;}
+.shutter-wrap{position:relative;width:140px;height:140px;}
+.shutter-blade{
+  position:absolute;inset:0;border:1px solid var(--gold-dim);
+  border-radius:50%;
+}
+.shutter-blade svg{width:100%;height:100%;}
+.blade{
+  transform-origin:70px 70px;
+  animation:shutterOpen 1.6s var(--ease) forwards;
+  animation-delay:0.3s;
+}
+.blade:nth-child(1){animation-delay:.30s;}
+.blade:nth-child(2){animation-delay:.35s;}
+.blade:nth-child(3){animation-delay:.40s;}
+.blade:nth-child(4){animation-delay:.45s;}
+.blade:nth-child(5){animation-delay:.50s;}
+.blade:nth-child(6){animation-delay:.55s;}
+@keyframes shutterOpen{
+  0%{transform:rotate(0deg) scale(1);}
+  100%{transform:rotate(50deg) scale(2.4);opacity:0;}
+}
+.preload-label{
+  position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);
+  font-family:var(--font-body);letter-spacing:.4em;font-size:11px;
+  color:var(--gold);text-transform:uppercase;white-space:nowrap;
+}
+
+/* ============ NAV ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:26px 0;transition:all .45s var(--ease);
+  background:transparent;
+}
+header.scrolled{
+  padding:16px 0;background:rgba(11,11,12,0.88);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{
+  font-family:var(--font-display);font-size:22px;letter-spacing:.06em;
+  display:flex;align-items:center;gap:10px;font-weight:600;
+}
+.logo .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;}
+.logo span{color:var(--gold);}
+nav ul{display:flex;gap:40px;}
+nav a{
+  font-size:13px;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--text-dim);transition:color .3s;position:relative;
+}
+nav a::after{
+  content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;
+  background:var(--gold);transition:width .35s var(--ease);
+}
+nav a:hover{color:var(--text);}
+nav a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:28px;}
+.nav-cta .gold-btn{padding:12px 24px;font-size:12px;}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;background:none;border:none;
+  padding:6px;z-index:950;
+}
+.hamburger span{width:26px;height:1px;background:var(--text);transition:all .35s var(--ease);}
+.hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;inset:0;background:#0b0b0c;z-index:890;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+  transform:translateY(-100%);transition:transform .55s var(--ease);
+}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-menu a{font-family:var(--font-display);font-size:30px;color:var(--text);}
+.mobile-menu .gold-btn{margin-top:20px;}
+
+@media(max-width:900px){
+  nav ul, .nav-cta .ghost-btn{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;height:100vh;min-height:640px;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.hero-slide{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.8s ease;
+}
+.hero-slide.active{opacity:1;}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(11,11,12,0.35) 0%, rgba(11,11,12,0.25) 40%, rgba(11,11,12,0.92) 100%);
+  z-index:2;
+}
+.viewfinder{position:absolute;inset:28px;z-index:3;pointer-events:none;}
+.corner{position:absolute;width:34px;height:34px;border-color:var(--gold);opacity:.75;}
+.corner.tl{top:0;left:0;border-top:1px solid;border-left:1px solid;}
+.corner.tr{top:0;right:0;border-top:1px solid;border-right:1px solid;}
+.corner.bl{bottom:0;left:0;border-bottom:1px solid;border-left:1px solid;}
+.corner.br{bottom:0;right:0;border-bottom:1px solid;border-right:1px solid;}
+.exif{
+  position:absolute;top:38px;right:38px;text-align:right;
+  font-size:11px;letter-spacing:.14em;color:var(--gold-bright);
+  text-transform:uppercase;opacity:.8;line-height:1.9;
+}
+.exif .rec{display:inline-flex;align-items:center;gap:6px;color:#e2735a;}
+.exif .rec::before{content:'';width:6px;height:6px;border-radius:50%;background:#e2735a;animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+.hero-content{position:relative;z-index:3;width:100%;padding-bottom:96px;}
+.hero-content .container{display:flex;flex-direction:column;align-items:flex-start;gap:26px;}
+.hero-eyebrow{
+  font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:14px;
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);}
+.hero h1{
+  font-size:clamp(48px,9vw,118px);line-height:0.96;font-weight:500;
+  max-width:900px;
+}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+.hero-sub{
+  font-size:17px;color:var(--text-dim);max-width:480px;font-weight:300;
+}
+.hero-actions{display:flex;gap:18px;margin-top:8px;flex-wrap:wrap;}
+.hero-slider-nav{
+  position:absolute;bottom:40px;right:32px;z-index:4;
+  display:flex;gap:10px;align-items:center;
+}
+.hero-dot{
+  width:36px;height:2px;background:rgba(255,255,255,0.25);border:none;cursor:pointer;transition:background .3s;
+}
+.hero-dot.active{background:var(--gold);}
+.scroll-cue{
+  position:absolute;left:32px;bottom:44px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-cue .line{width:1px;height:46px;background:linear-gradient(180deg,var(--gold),transparent);animation:scrollcue 2s infinite;}
+@keyframes scrollcue{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+.scroll-cue span{font-size:10px;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase;writing-mode:vertical-rl;}
+
+@media(max-width:600px){
+  .exif{display:none;}
+  .scroll-cue{display:none;}
+  .hero-slider-nav{right:20px;bottom:24px;}
+  .hero-content{padding-bottom:60px;}
+}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:80px;align-items:center;}
+.about-media{position:relative;}
+.about-media .frame-main{position:relative;overflow:hidden;}
+.about-media img{width:100%;height:560px;object-fit:cover;filter:grayscale(.15);}
+.about-media .frame-accent{
+  position:absolute;bottom:-30px;right:-30px;width:52%;
+  border:1px solid var(--gold);padding:10px;background:var(--bg);
+}
+.about-media .frame-accent img{height:180px;object-fit:cover;}
+.about-text p{color:var(--text-dim);margin-bottom:20px;font-size:16px;}
+.about-text p.lead{color:var(--text);font-size:20px;font-family:var(--font-display);font-style:italic;line-height:1.5;}
+.stat-row{display:flex;gap:48px;margin-top:44px;padding-top:36px;border-top:1px solid var(--line);flex-wrap:wrap;}
+.stat h3{font-size:44px;color:var(--gold);font-weight:500;}
+.stat span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-faint);margin-top:6px;}
+
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:56px;}
+  .about-media{margin-bottom:20px;}
+  .about-media img{height:420px;}
+}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.service-card{
+  background:var(--bg);padding:48px 38px;position:relative;overflow:hidden;
+  transition:background .4s var(--ease);min-height:300px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.service-card:hover{background:var(--surface);}
+.service-card .snum{font-family:var(--font-display);font-size:14px;color:var(--text-faint);letter-spacing:.1em;}
+.service-icon{width:44px;height:44px;margin:26px 0 22px;color:var(--gold);}
+.service-icon svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:1.1;}
+.service-card h3{font-size:24px;margin-bottom:12px;}
+.service-card p{color:var(--text-dim);font-size:14.5px;}
+.service-card .learn{
+  margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  opacity:0;transform:translateY(6px);transition:all .35s var(--ease);
+}
+.service-card:hover .learn{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr;}}
+
+/* ============ PORTFOLIO ============ */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px;}
+.filter-btn{
+  background:transparent;border:1px solid var(--line);color:var(--text-dim);
+  padding:11px 22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  transition:all .3s var(--ease);
+}
+.filter-btn:hover{border-color:var(--gold);color:var(--text);}
+.filter-btn.active{background:var(--gold);border-color:var(--gold);color:#0b0b0c;}
+.gallery{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;
+}
+.g-item{
+  position:relative;overflow:hidden;cursor:pointer;background:var(--surface);
+}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);opacity:0;transition-property:transform,opacity;}
+.g-item img.loaded{opacity:1;}
+.g-item:hover img{transform:scale(1.08);}
+.g-item .g-overlay{
+  position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.85) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:18px;
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.g-item:hover .g-overlay{opacity:1;}
+.g-overlay .cat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+.g-overlay .ttl{font-family:var(--font-display);font-size:19px;margin-top:4px;}
+.g-item.tall{grid-row:span 2;}
+.g-item.wide{grid-column:span 2;}
+.g-item.video::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border:1px solid var(--gold);border-radius:50%;
+  background:rgba(11,11,12,.5);
+}
+.g-item.video::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-42%,-50%);
+  width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;
+  border-left:12px solid var(--gold);z-index:2;
+}
+.hidden-item{display:none !important;}
+
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px;}.g-item.wide{grid-column:span 2;}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr;}.g-item.wide,.g-item.tall{grid-column:span 1;grid-row:span 1;}}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;background:rgba(6,6,7,0.97);z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;
+}
+.lightbox.open{opacity:1;visibility:visible;}
+.lightbox img{max-width:88vw;max-height:82vh;object-fit:contain;border:1px solid var(--line);}
+.lightbox-close, .lightbox-prev, .lightbox-next{
+  position:absolute;background:none;border:1px solid var(--line);color:var(--text);
+  width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;font-size:18px;
+}
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover{border-color:var(--gold);color:var(--gold);}
+.lightbox-close{top:30px;right:32px;}
+.lightbox-prev{left:32px;top:50%;transform:translateY(-50%);}
+.lightbox-next{right:32px;top:50%;transform:translateY(-50%);}
+.lightbox-caption{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);text-align:center;}
+.lightbox-caption .cat{color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase;}
+.lightbox-caption .ttl{font-family:var(--font-display);font-size:22px;margin-top:6px;}
+
+/* Video modal */
+.video-modal{
+  position:fixed;inset:0;background:rgba(6,6,7,0.97);z-index:1000;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;
+}
+.video-modal.open{opacity:1;visibility:visible;}
+.video-modal-inner{width:min(880px,92vw);}
+.video-modal-inner .frame{
+  position:relative;padding-top:56.25%;background:#000;border:1px solid var(--gold-dim);
+}
+.video-modal-inner .frame .ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background-size:cover;background-position:center;
+}
+.video-modal-inner .frame .ph::before{content:'';position:absolute;inset:0;background:rgba(6,6,7,.55);}
+.play-ring{
+  position:relative;z-index:2;width:76px;height:76px;border-radius:50%;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+}
+.play-ring::after{content:'';width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:16px solid var(--gold);margin-left:5px;}
+.video-modal-inner p.note{position:relative;z-index:2;color:var(--text-dim);font-size:13px;letter-spacing:.08em;}
+.video-modal .lightbox-close{position:absolute;top:-52px;right:0;}
+
+/* ============ TESTIMONIALS ============ */
+.testi-wrap{position:relative;max-width:780px;margin:0 auto;text-align:center;}
+.testi-slide{display:none;}
+.testi-slide.active{display:block;animation:fadeUp .7s var(--ease);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.stars{display:flex;gap:6px;justify-content:center;margin-bottom:26px;}
+.stars svg{width:16px;height:16px;fill:var(--gold);}
+.testi-quote{font-family:var(--font-display);font-size:clamp(22px,3vw,32px);font-style:italic;line-height:1.5;color:var(--text);}
+.testi-person{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.testi-person img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim);}
+.testi-person .name{font-size:14px;letter-spacing:.06em;}
+.testi-person .role{font-size:12px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.1em;}
+.testi-nav{display:flex;justify-content:center;gap:10px;margin-top:44px;}
+.testi-nav button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold-dim);background:transparent;}
+.testi-nav button.active{background:var(--gold);}
+
+/* ============ PRICING ============ */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.price-card{
+  border:1px solid var(--line);padding:48px 36px;background:var(--surface);
+  display:flex;flex-direction:column;transition:transform .4s var(--ease),border-color .4s;
+}
+.price-card:hover{transform:translateY(-8px);border-color:var(--gold-dim);}
+.price-card.featured{
+  background:linear-gradient(180deg, var(--surface-2), var(--surface));
+  border-color:var(--gold);position:relative;transform:scale(1.03);
+}
+.price-card.featured::before{
+  content:'Most Booked';position:absolute;top:-1px;right:-1px;
+  background:var(--gold);color:#0b0b0c;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;padding:8px 16px;
+}
+.price-card h3{font-size:15px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);}
+.price-card .amount{font-family:var(--font-display);font-size:46px;margin:18px 0 6px;}
+.price-card .amount span{font-size:14px;color:var(--text-faint);font-family:var(--font-body);}
+.price-card .desc{color:var(--text-dim);font-size:13.5px;margin-bottom:26px;}
+.price-card ul{margin-bottom:32px;flex-grow:1;}
+.price-card li{
+  padding:11px 0;border-top:1px solid var(--line);font-size:14px;color:var(--text-dim);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.price-card li::before{content:'—';color:var(--gold);flex-shrink:0;}
+.price-card .gold-btn, .price-card .ghost-btn{justify-content:center;width:100%;}
+
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;} .price-card.featured{transform:none;}}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+.contact-info-item{display:flex;gap:20px;padding:26px 0;border-top:1px solid var(--line);}
+.contact-info-item:last-of-type{border-bottom:1px solid var(--line);}
+.contact-info-item .ic{width:22px;height:22px;color:var(--gold);flex-shrink:0;margin-top:4px;}
+.contact-info-item .ic svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:1.3;}
+.contact-info-item h4{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-faint);margin-bottom:6px;font-family:var(--font-body);font-weight:500;}
+.contact-info-item p{font-size:16px;color:var(--text);}
+.map-embed{margin-top:32px;border:1px solid var(--line);height:260px;filter:grayscale(.4) invert(.92) contrast(.85);}
+.map-embed iframe{width:100%;height:100%;border:0;}
+.social-row{display:flex;gap:14px;margin-top:32px;}
+.social-row a{
+  width:42px;height:42px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  transition:all .3s var(--ease);
+}
+.social-row a:hover{border-color:var(--gold);background:var(--gold);}
+.social-row a:hover svg{stroke:#0b0b0c;fill:#0b0b0c;}
+.social-row svg{width:17px;height:17px;stroke:var(--gold);fill:none;}
+
+.form-group{margin-bottom:22px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-faint);margin-bottom:10px;}
+input, select, textarea{
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+  color:var(--text);font-family:var(--font-body);font-size:15px;padding:10px 2px;
+  transition:border-color .3s;
+}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23c8a45c' d='M5 7l5 6 5-6z'/></svg>");background-repeat:no-repeat;background-position:right 2px center;}
+select option{background:#141414;}
+textarea{resize:vertical;min-height:100px;}
+input:focus, select:focus, textarea:focus{outline:none;border-color:var(--gold);}
+.field-error{font-size:11.5px;color:#e2735a;margin-top:6px;min-height:14px;}
+.form-status{margin-top:18px;font-size:13.5px;color:var(--gold);min-height:18px;}
+
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:50px;} .form-row{grid-template-columns:1fr;}}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:70px 0 30px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;margin-bottom:60px;}
+.footer-brand .logo{margin-bottom:16px;}
+.footer-brand p{color:var(--text-dim);font-size:14px;max-width:280px;}
+.footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:20px;font-family:var(--font-body);font-weight:500;}
+.footer-col li{margin-bottom:12px;}
+.footer-col a{color:var(--text-dim);font-size:14px;transition:color .3s;}
+.footer-col a:hover{color:var(--gold-bright);}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:16px;color:var(--text-faint);font-size:12.5px;
+}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+/* back to top / whatsapp */
+.float-btn{
+  position:fixed;right:26px;z-index:500;width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .35s var(--ease);box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+#backToTop{
+  bottom:26px;background:var(--surface);border:1px solid var(--gold-dim);color:var(--gold);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+}
+#backToTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+#backToTop:hover{background:var(--gold);color:#0b0b0c;}
+#whatsappBtn{
+  bottom:92px;background:#25D366;color:#fff;
+}
+#whatsappBtn:hover{transform:scale(1.08);}
+.float-btn svg{width:24px;height:24px;}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* skip link */
+.skip-link{position:absolute;top:-60px;left:16px;background:var(--gold);color:#0b0b0c;padding:10px 16px;z-index:9999;transition:top .3s;}
+.skip-link:focus{top:16px;}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- PRELOADER -->
+<div id="preloader" aria-hidden="true">
+  <div class="shutter-wrap">
+    <div class="shutter-blade">
+      <svg viewBox="0 0 140 140">
+        <g stroke="#c8a45c" stroke-width="1">
+          <polygon class="blade" points="70,70 70,10 95,18" fill="rgba(200,164,92,.15)"/>
+          <polygon class="blade" points="70,70 122,35 130,58" fill="rgba(200,164,92,.15)"/>
+          <polygon class="blade" points="70,70 130,90 118,112" fill="rgba(200,164,92,.15)"/>
+          <polygon class="blade" points="70,70 88,128 62,132" fill="rgba(200,164,92,.15)"/>
+          <polygon class="blade" points="70,70 22,120 12,98" fill="rgba(200,164,92,.15)"/>
+          <polygon class="blade" points="70,70 10,55 20,30" fill="rgba(200,164,92,.15)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="preload-label">IAMWATERMARK</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="container nav-inner">
+    <a href="#home" class="logo"><span class="dot"></span>IAMWATERMARK <span>PHOTOGRAPHY</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+2347041427897" class="ghost-btn">+234 704 142 7897</a>
+      <a href="#booking" class="gold-btn">Book Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="#booking" class="gold-btn">Book Now</a>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/33737505/pexels-photo-33737505.jpeg?auto=compress&cs=tinysrgb&w=1800&q=80')"></div>
+  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/31733150/pexels-photo-31733150.jpeg?auto=compress&cs=tinysrgb&w=1800&q=80')"></div>
+  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/34162508/pexels-photo-34162508.jpeg?auto=compress&cs=tinysrgb&w=1800&q=80')"></div>
+  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/31877242/pexels-photo-31877242.jpeg?auto=compress&cs=tinysrgb&w=1800&q=80')"></div>
+
+  <div class="viewfinder">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+  </div>
+  <div class="exif">
+    <div class="rec">SHOOTING</div>
+    <div>F/1.8 · 1/250 · ISO 200</div>
+    <div>OGUDU, LAGOS, NG</div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-eyebrow">Photography &amp; Videography Studio</div>
+      <h1>We frame your <em>finest</em><br>moments in light.</h1>
+      <p class="hero-sub">IAMWATERMARK PHOTOGRAPHY is a Lagos-based studio crafting cinematic weddings, portraits, and brand stories for clients across Nigeria — from Ogudu to the world.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="gold-btn">Book a Session →</a>
+        <a href="#portfolio" class="ghost-btn">View Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slider-nav" id="heroDots"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="frame-main">
+          <img loading="lazy" src="https://images.pexels.com/photos/33403875/pexels-photo-33403875.jpeg?auto=compress&cs=tinysrgb&w=900&q=80" alt="A couple photographed by the IAMWATERMARK team in Lagos" onerror="this.src='https://picsum.photos/seed/watermark1/900/1100'">
+        </div>
+        <div class="frame-accent">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=500&q=80" alt="Detail shot of a camera lens used by the IAMWATERMARK team" onerror="this.src='https://picsum.photos/seed/watermark2/500/300'">
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="eyebrow">Our Story</div>
+        <h2>Every frame is a<br>promise kept.</h2>
+        <p class="lead">Founded in the heart of Ogudu, IAMWATERMARK PHOTOGRAPHY set out to change how Lagos sees itself — one honest, beautifully lit frame at a time.</p>
+        <p>We are a full-service photography and videography studio built by storytellers who understand that a wedding aisle, a boardroom, or a birthday party all deserve the same care behind the lens. Our team blends technical precision with a documentary eye, so nothing feels staged and nothing important gets missed.</p>
+        <p>What sets us apart is simple: we shoot for how you'll feel looking back at these images in twenty years, not just how they'll look tomorrow. From pre-wedding consultations to same-day edits and 4K cinematic films, every engagement is treated as a signature project.</p>
+        <div class="stat-row">
+          <div class="stat"><h3>420+</h3><span>Weddings Covered</span></div>
+          <div class="stat"><h3>9</h3><span>Years in Lagos</span></div>
+          <div class="stat"><h3>1,200+</h3><span>Happy Clients</span></div>
+          <div class="stat"><h3>36</h3><span>States Reached</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What We Do</div>
+      <h2>Services crafted for every occasion.</h2>
+      <p>From intimate portraits to full-scale corporate productions, our services are built around one goal: telling your story with clarity, elegance, and light.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="snum">01</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></div>
+        <div>
+          <h3>Wedding Photography</h3>
+          <p>Full-day coverage of your traditional and white wedding — every glance, tear and dance floor moment, preserved.</p>
+        </div>
+        <span class="learn">Explore Packages →</span>
+      </div>
+      <div class="service-card">
+        <span class="snum">02</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20c0-4 3.2-6.5 7-6.5S19 16 19 20"/></svg></div>
+        <div>
+          <h3>Portrait Sessions</h3>
+          <p>Studio or on-location portraits for individuals, couples and families that feel natural, warm and truly you.</p>
+        </div>
+        <span class="learn">Explore Packages →</span>
+      </div>
+      <div class="service-card">
+        <span class="snum">03</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6-9 6-9-6z"/><path d="M3 10v7l9 6 9-6v-7"/></svg></div>
+        <div>
+          <h3>Event Coverage</h3>
+          <p>Birthdays, owambe, anniversaries and launches — documented with an eye for candid emotion and grand detail.</p>
+        </div>
+        <span class="learn">Explore Packages →</span>
+      </div>
+      <div class="service-card">
+        <span class="snum">04</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M8 6V4h8v2"/></svg></div>
+        <div>
+          <h3>Corporate Shoots</h3>
+          <p>Headshots, team photography and brand campaigns for companies who want to look as sharp as they operate.</p>
+        </div>
+        <span class="learn">Explore Packages →</span>
+      </div>
+      <div class="service-card">
+        <span class="snum">05</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="1"/><path d="M16 10l6-3v10l-6-3"/></svg></div>
+        <div>
+          <h3>Video Production</h3>
+          <p>Cinematic wedding films, brand documentaries and highlight reels edited with music and pacing that move people.</p>
+        </div>
+        <span class="learn">Explore Packages →</span>
+      </div>
+      <div class="service-card">
+        <span class="snum">06</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4.5"/></svg></div>
+        <div>
+          <h3>Drone &amp; Aerial Coverage</h3>
+          <p>Sweeping aerial footage of venues, estates and event grounds for a perspective no ground camera can capture.</p>
+        </div>
+        <span class="learn">Explore Packages →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Selected Work</div>
+      <h2>A portfolio built on real Lagos moments.</h2>
+      <p>Filter by category to see how we've told stories for couples, families, brands, and event planners across Nigeria.</p>
+    </div>
+
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="weddings">Weddings</button>
+      <button class="filter-btn" data-filter="portraits">Portraits</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+      <button class="filter-btn" data-filter="corporate">Corporate</button>
+      <button class="filter-btn" data-filter="videos">Videos</button>
+    </div>
+
+    <div class="gallery reveal" id="gallery">
+      <!-- items injected by JS from DATA -->
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">Client Words</div>
+      <h2>Stories from the people we've shot.</h2>
+    </div>
+    <div class="testi-wrap reveal" id="testiWrap">
+      <!-- slides injected by JS -->
+      <div class="testi-nav" id="testiNav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Investment</div>
+      <h2>Packages for every kind of story.</h2>
+      <p>Every package includes a licensed second shooter option, professional editing, and a private online gallery. Custom quotes available for destination and multi-day events.</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <h3>Basic</h3>
+        <div class="amount">₦250,000 <span>/ session</span></div>
+        <p class="desc">Ideal for portraits, small gatherings and single-location shoots.</p>
+        <ul>
+          <li>3-hour coverage, 1 photographer</li>
+          <li>100+ edited high-res images</li>
+          <li>Private online gallery</li>
+          <li>1 outfit / location change</li>
+          <li>7-day delivery</li>
+        </ul>
+        <a href="#booking" class="ghost-btn">Choose Basic</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Standard</h3>
+        <div class="amount">₦650,000 <span>/ event</span></div>
+        <p class="desc">Our most booked package — built for weddings, launches and full-day events.</p>
+        <ul>
+          <li>Full-day coverage, 2 photographers</li>
+          <li>300+ edited high-res images</li>
+          <li>5-minute cinematic highlight video</li>
+          <li>Drone aerial coverage included</li>
+          <li>Private online gallery + USB delivery</li>
+          <li>5-day priority delivery</li>
+        </ul>
+        <a href="#booking" class="gold-btn">Choose Standard</a>
+      </div>
+      <div class="price-card">
+        <h3>Premium</h3>
+        <div class="amount">₦1,200,000 <span>/ event</span></div>
+        <p class="desc">Full production for large weddings, corporate launches and brand campaigns.</p>
+        <ul>
+          <li>Multi-day coverage, full crew</li>
+          <li>600+ edited high-res images</li>
+          <li>Full-length cinematic film + trailer</li>
+          <li>Drone coverage &amp; second-day session</li>
+          <li>Same-week engagement teaser</li>
+          <li>Printed premium album included</li>
+        </ul>
+        <a href="#booking" class="ghost-btn">Choose Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section class="section" id="contact" style="background:var(--bg-alt);">
+  <div class="container">
+    <div id="booking" style="position:relative;top:-90px;"></div>
+    <div class="section-head reveal">
+      <div class="eyebrow">Book Your Session</div>
+      <h2>Let's lock in your date.</h2>
+      <p>Fill in your details and preferred date below and we'll confirm availability and send a tailored quote within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Studio Address</h4><p>14 Bode Thomas Close, Ogudu GRA, Lagos, Nigeria</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.9.5 2.9.6a2 2 0 011.7 2z"/></svg></div>
+          <div><h4>Phone / WhatsApp</h4><p>+234 704 142 7897</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><h4>Email</h4><p>adedayobal@gmail.com</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div><h4>Studio Hours</h4><p>Mon – Sat, 9:00 AM – 7:00 PM WAT</p></div>
+        </div>
+
+        <div class="map-embed">
+          <iframe title="IAMWATERMARK PHOTOGRAPHY location — Ogudu, Lagos" loading="lazy" src="https://www.google.com/maps?q=Ogudu,Lagos,Nigeria&output=embed"></iframe>
+        </div>
+
+        <div class="social-row">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 8h2V5h-2a4 4 0 00-4 4v2H9v3h2v6h3v-6h2.2l.8-3H14V9a1 1 0 011-1z"/></svg></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M11 9.5l5 2.5-5 2.5z" fill="#c8a45c" stroke="none"/></svg></a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate aria-label="Booking enquiry form" action="https://formsubmit.co/ajax/adedayobal@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Booking Request — IAMWATERMARK PHOTOGRAPHY">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="fname" placeholder="e.g. Adaeze Okafor" required>
+            <div class="field-error" id="err-fname"></div>
+          </div>
+          <div class="form-group">
+            <label for="femail">Email Address</label>
+            <input type="email" id="femail" name="femail" placeholder="you@example.com" required>
+            <div class="field-error" id="err-femail"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fphone">Phone Number</label>
+            <input type="tel" id="fphone" name="fphone" placeholder="+234 704 142 7897" required>
+            <div class="field-error" id="err-fphone"></div>
+          </div>
+          <div class="form-group">
+            <label for="fservice">Service Type</label>
+            <select id="fservice" name="fservice" required>
+              <option value="">Select a service</option>
+              <option>Wedding Photography</option>
+              <option>Portrait Session</option>
+              <option>Event Coverage</option>
+              <option>Corporate Shoot</option>
+              <option>Video Production</option>
+              <option>Drone / Aerial Coverage</option>
+            </select>
+            <div class="field-error" id="err-fservice"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fdate">Preferred Date</label>
+            <input type="date" id="fdate" name="fdate" required>
+            <div class="field-error" id="err-fdate"></div>
+          </div>
+          <div class="form-group">
+            <label for="ftime">Preferred Time</label>
+            <select id="ftime" name="ftime" required>
+              <option value="">Select a time</option>
+              <option>Morning (9am – 12pm)</option>
+              <option>Afternoon (12pm – 4pm)</option>
+              <option>Evening (4pm – 7pm)</option>
+              <option>Full Day</option>
+            </select>
+            <div class="field-error" id="err-ftime"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fmessage">Tell us about your event</label>
+          <textarea id="fmessage" name="fmessage" placeholder="Date, location, guest count, style you love..." required></textarea>
+          <div class="field-error" id="err-fmessage"></div>
+        </div>
+        <button type="submit" class="gold-btn">Confirm Booking Request →</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo"><span class="dot"></span>IAMWATERMARK <span>PHOTOGRAPHY</span></a>
+        <p>A Lagos-based photography and videography studio, headquartered in Ogudu, telling Nigerian stories one frame at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Weddings</a></li>
+          <li><a href="#services">Portraits</a></li>
+          <li><a href="#services">Corporate</a></li>
+          <li><a href="#services">Drone Coverage</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2347041427897">+234 704 142 7897</a></li>
+          <li><a href="mailto:adedayobal@gmail.com">adedayobal@gmail.com</a></li>
+          <li><a href="#contact">Ogudu, Lagos, Nigeria</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> IAMWATERMARK PHOTOGRAPHY. All rights reserved.</span>
+      <span>Crafted with light, in Lagos.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+  <button class="lightbox-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lightbox-prev" id="lbPrev" aria-label="Previous image">←</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lightbox-next" id="lbNext" aria-label="Next image">→</button>
+  <div class="lightbox-caption"><div class="cat" id="lbCat"></div><div class="ttl" id="lbTtl"></div></div>
+</div>
+
+<!-- Video Modal -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video preview">
+  <div class="video-modal-inner">
+    <button class="lightbox-close" id="vmClose" aria-label="Close video">✕</button>
+    <div class="frame">
+      <div class="ph" id="vmPh">
+        <div class="play-ring"></div>
+        <p class="note">Video preview — full film shared with clients privately</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating buttons -->
+<a href="https://wa.me/2347041427897" target="_blank" rel="noopener" class="float-btn" id="whatsappBtn" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.7 15L2 22l5.2-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1s-.6.8-.8 1c-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4s-.5-1.2-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.4 3.9 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1z"/></svg>
+</a>
+<button class="float-btn" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ============ DATA ============ */
+const GALLERY_DATA = [
+  {cat:'weddings', title:'Aisle Walk, Ogudu', img:'https://images.pexels.com/photos/33737505/pexels-photo-33737505.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', size:'tall'},
+  {cat:'weddings', title:'First Look, Lekki', img:'https://images.pexels.com/photos/31733150/pexels-photo-31733150.jpeg?auto=compress&cs=tinysrgb&w=900&q=80'},
+  {cat:'portraits', title:'Studio Light Series', img:'https://images.pexels.com/photos/29258125/pexels-photo-29258125.jpeg?auto=compress&cs=tinysrgb&w=900&q=80'},
+  {cat:'weddings', title:'Golden Hour Vows', img:'https://images.pexels.com/photos/37055963/pexels-photo-37055963.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', size:'wide'},
+  {cat:'portraits', title:'Editorial Portrait', img:'https://images.pexels.com/photos/34162508/pexels-photo-34162508.jpeg?auto=compress&cs=tinysrgb&w=900&q=80'},
+  {cat:'events', title:'Owambe Nights', img:'https://images.pexels.com/photos/31841380/pexels-photo-31841380.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', size:'tall'},
+  {cat:'corporate', title:'Boardroom Portraits', img:'https://images.pexels.com/photos/30689114/pexels-photo-30689114.jpeg?auto=compress&cs=tinysrgb&w=900&q=80'},
+  {cat:'events', title:'Traditional Celebration', img:'https://images.pexels.com/photos/33403875/pexels-photo-33403875.jpeg?auto=compress&cs=tinysrgb&w=900&q=80'},
+  {cat:'corporate', title:'Team Culture Shoot', img:'https://images.pexels.com/photos/30688596/pexels-photo-30688596.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', size:'wide'},
+  {cat:'videos', title:'Wedding Film Highlight', img:'https://images.pexels.com/photos/31877242/pexels-photo-31877242.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', video:true},
+  {cat:'portraits', title:'Natural Light Session', img:'https://images.pexels.com/photos/28710545/pexels-photo-28710545.jpeg?auto=compress&cs=tinysrgb&w=900&q=80'},
+  {cat:'corporate', title:'Executive Headshots', img:'https://images.pexels.com/photos/33931246/pexels-photo-33931246.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', size:'tall'},
+  {cat:'events', title:'Aerial of Venue Grounds', img:'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=900&q=80'},
+  {cat:'videos', title:'Brand Documentary Reel', img:'https://images.pexels.com/photos/30689114/pexels-photo-30689114.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', video:true},
+  {cat:'weddings', title:'Reception Details', img:'https://images.pexels.com/photos/31563146/pexels-photo-31563146.jpeg?auto=compress&cs=tinysrgb&w=900&q=80', size:'wide'},
+  {cat:'portraits', title:"Gentleman's Portrait", img:'https://images.pexels.com/photos/31414743/pexels-photo-31414743.jpeg?auto=compress&cs=tinysrgb&w=900&q=80'},
+];
+
+const TESTIMONIALS = [
+  {quote:"IAMWATERMARK didn't just photograph our wedding — they captured how it felt. Every image feels like a memory we'd already had, just waiting to be developed.", name:"Chidinma & Kelechi", role:"Wedding Client, Lekki", stars:5, img:'https://images.pexels.com/photos/29258125/pexels-photo-29258125.jpeg?auto=compress&cs=tinysrgb&w=200&q=80'},
+  {quote:"Professional from the first call to final delivery. Our corporate headshots have never looked this sharp, and the turnaround was faster than promised.", name:"Tunde Bakare", role:"Marketing Director, Victoria Island", stars:5, img:'https://images.pexels.com/photos/31414743/pexels-photo-31414743.jpeg?auto=compress&cs=tinysrgb&w=200&q=80'},
+  {quote:"The drone footage of our event grounds gave our planner materials she still uses today. Calm, creative, and incredibly easy to work with.", name:"Amaka Eze", role:"Event Planner, Ogudu", stars:5, img:'https://images.pexels.com/photos/28710545/pexels-photo-28710545.jpeg?auto=compress&cs=tinysrgb&w=200&q=80'},
+];
+
+/* ============ PRELOADER ============ */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('hide'), 1400);
+});
+
+/* ============ HEADER SCROLL ============ */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 600);
+}, {passive:true});
+
+/* ============ MOBILE MENU ============ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('active', open);
+  hamburger.setAttribute('aria-expanded', open);
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.remove('open'); hamburger.classList.remove('active');
+}));
+
+/* ============ HERO SLIDER ============ */
+const slides = document.querySelectorAll('.hero-slide');
+const dotsWrap = document.getElementById('heroDots');
+let heroIdx = 0;
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Go to slide ' + (i+1));
+  d.addEventListener('click', () => setHero(i));
+  dotsWrap.appendChild(d);
+});
+function setHero(i){
+  slides[heroIdx].classList.remove('active');
+  dotsWrap.children[heroIdx].classList.remove('active');
+  heroIdx = i;
+  slides[heroIdx].classList.add('active');
+  dotsWrap.children[heroIdx].classList.add('active');
+}
+setInterval(() => setHero((heroIdx + 1) % slides.length), 5500);
+
+/* ============ REVEAL ON SCROLL ============ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target);} });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============ GALLERY BUILD ============ */
+const galleryEl = document.getElementById('gallery');
+function buildGallery(){
+  galleryEl.innerHTML = GALLERY_DATA.map((item, i) => `
+    <div class="g-item ${item.size || ''} ${item.video ? 'video' : ''}" data-cat="${item.cat}" data-index="${i}" ${item.video ? 'data-video="1"' : ''} tabindex="0" role="button" aria-label="View ${item.title}">
+      <img loading="lazy" src="${item.img}" alt="${item.title} — IAMWATERMARK PHOTOGRAPHY" onload="this.classList.add('loaded')" onerror="this.src='https://picsum.photos/seed/iwm${i}/700/700';this.classList.add('loaded')">
+      <div class="g-overlay"><div class="cat">${item.cat}</div><div class="ttl">${item.title}</div></div>
+    </div>
+  `).join('');
+  attachGalleryEvents();
+}
+buildGallery();
+
+/* ============ FILTER ============ */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.g-item').forEach(item => {
+      const show = f === 'all' || item.dataset.cat === f;
+      item.classList.toggle('hidden-item', !show);
+    });
+  });
+});
+
+/* ============ LIGHTBOX ============ */
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCat = document.getElementById('lbCat');
+const lbTtl = document.getElementById('lbTtl');
+let currentIndex = 0;
+let visibleIndices = [];
+
+function attachGalleryEvents(){
+  document.querySelectorAll('.g-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const idx = parseInt(item.dataset.index);
+      if(item.dataset.video){ openVideo(GALLERY_DATA[idx]); return; }
+      openLightbox(idx);
+    });
+    item.addEventListener('keypress', (e) => { if(e.key === 'Enter') item.click(); });
+  });
+}
+
+function openLightbox(idx){
+  visibleIndices = GALLERY_DATA.map((d,i)=>i).filter(i => {
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+    return activeFilter === 'all' || GALLERY_DATA[i].cat === activeFilter;
+  });
+  currentIndex = idx;
+  renderLightbox();
+  lightbox.classList.add('open');
+}
+function renderLightbox(){
+  const d = GALLERY_DATA[currentIndex];
+  lbImg.src = d.img; lbImg.alt = d.title;
+  lbCat.textContent = d.cat; lbTtl.textContent = d.title;
+}
+document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+document.getElementById('lbNext').addEventListener('click', () => {
+  let pos = visibleIndices.indexOf(currentIndex);
+  currentIndex = visibleIndices[(pos + 1) % visibleIndices.length];
+  renderLightbox();
+});
+document.getElementById('lbPrev').addEventListener('click', () => {
+  let pos = visibleIndices.indexOf(currentIndex);
+  currentIndex = visibleIndices[(pos - 1 + visibleIndices.length) % visibleIndices.length];
+  renderLightbox();
+});
+lightbox.addEventListener('click', (e) => { if(e.target === lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', (e) => {
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') lightbox.classList.remove('open');
+  if(e.key === 'ArrowRight') document.getElementById('lbNext').click();
+  if(e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+});
+
+/* ============ VIDEO MODAL ============ */
+const videoModal = document.getElementById('videoModal');
+const vmPh = document.getElementById('vmPh');
+function openVideo(item){
+  vmPh.style.backgroundImage = `url('${item.img}')`;
+  videoModal.classList.add('open');
+}
+document.getElementById('vmClose').addEventListener('click', () => videoModal.classList.remove('open'));
+videoModal.addEventListener('click', (e) => { if(e.target === videoModal) videoModal.classList.remove('open'); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') videoModal.classList.remove('open'); });
+
+/* ============ TESTIMONIALS ============ */
+const testiWrap = document.getElementById('testiWrap');
+const testiNav = document.getElementById('testiNav');
+function starsSvg(n){
+  return Array.from({length:n}).map(() => `<svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9 4.3 18l1.5-6.2L1 7.5l6.4-.6z"/></svg>`).join('');
+}
+TESTIMONIALS.forEach((t, i) => {
+  const slide = document.createElement('div');
+  slide.className = 'testi-slide' + (i === 0 ? ' active' : '');
+  slide.innerHTML = `
+    <div class="stars">${starsSvg(t.stars)}</div>
+    <p class="testi-quote">"${t.quote}"</p>
+    <div class="testi-person">
+      <img loading="lazy" src="${t.img}" alt="${t.name}" onerror="this.src='https://picsum.photos/seed/testi${i}/120/120'">
+      <span class="name">${t.name}</span>
+      <span class="role">${t.role}</span>
+    </div>`;
+  testiWrap.insertBefore(slide, testiNav);
+  const dot = document.createElement('button');
+  dot.className = i === 0 ? 'active' : '';
+  dot.addEventListener('click', () => setTesti(i));
+  testiNav.appendChild(dot);
+});
+let testiIdx = 0;
+function setTesti(i){
+  document.querySelectorAll('.testi-slide')[testiIdx].classList.remove('active');
+  testiNav.children[testiIdx].classList.remove('active');
+  testiIdx = i;
+  document.querySelectorAll('.testi-slide')[testiIdx].classList.add('active');
+  testiNav.children[testiIdx].classList.add('active');
+}
+setInterval(() => setTesti((testiIdx + 1) % TESTIMONIALS.length), 6500);
+
+/* ============ CONTACT FORM VALIDATION ============ */
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+function setError(id, msg){ document.getElementById('err-' + id).textContent = msg; }
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let valid = true;
+  const fname = form.fname.value.trim();
+  const femail = form.femail.value.trim();
+  const fphone = form.fphone.value.trim();
+  const fservice = form.fservice.value;
+  const fdate = form.fdate.value;
+  const ftime = form.ftime.value;
+  const fmessage = form.fmessage.value.trim();
+
+  setError('fname',''); setError('femail',''); setError('fphone',''); setError('fservice',''); setError('fdate',''); setError('ftime',''); setError('fmessage','');
+
+  if(fname.length < 2){ setError('fname','Please enter your full name.'); valid = false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(femail)){ setError('femail','Please enter a valid email address.'); valid = false; }
+  if(!/^[+\d][\d\s-]{7,}$/.test(fphone)){ setError('fphone','Please enter a valid phone number.'); valid = false; }
+  if(!fservice){ setError('fservice','Please select a service.'); valid = false; }
+  if(!fdate){ setError('fdate','Please choose a preferred date.'); valid = false; }
+  else if(new Date(fdate) < new Date(new Date().toDateString())){ setError('fdate','Please choose a date in the future.'); valid = false; }
+  if(!ftime){ setError('ftime','Please select a preferred time.'); valid = false; }
+  if(fmessage.length < 10){ setError('fmessage','Tell us a little more (10+ characters).'); valid = false; }
+
+  if(!valid){ status.textContent = ''; return; }
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.style.opacity = '0.6';
+  status.style.color = 'var(--gold)';
+  status.textContent = 'Sending your booking request…';
+
+  const niceDate = new Date(fdate).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+
+  fetch(form.action, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: new FormData(form)
+  })
+  .then(res => {
+    if(!res.ok) throw new Error('Request failed');
+    return res.json();
+  })
+  .then(() => {
+    status.style.color = 'var(--gold)';
+    status.textContent = `Thank you, ${fname.split(' ')[0]}. We've received your booking request for ${niceDate} and will confirm availability within 24 hours.`;
+    form.reset();
+  })
+  .catch(() => {
+    status.style.color = '#e2735a';
+    status.innerHTML = `We couldn't send that automatically. Please WhatsApp us on <a href="https://wa.me/2347041427897" style="color:var(--gold-bright);text-decoration:underline;">+234 704 142 7897</a> or email <a href="mailto:adedayobal@gmail.com" style="color:var(--gold-bright);text-decoration:underline;">adedayobal@gmail.com</a> directly.`;
+  })
+  .finally(() => {
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = '1';
+    submitBtn.textContent = originalBtnText;
+  });
+});
+
+/* ============ BACK TO TOP ============ */
+document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ============ SMOOTH SCROLL FOR ANCHORS ============ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      window.scrollTo({top: target.offsetTop - 84, behavior:'smooth'});
+    }
+  });
+});
+
+/* ============ FOOTER YEAR ============ */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
